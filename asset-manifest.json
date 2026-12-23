@@ -1,13 +1,13 @@
 {
   "files": {
-    "main.css": "/canva-leads/static/css/main.b33d2a46.css",
-    "main.js": "/canva-leads/static/js/main.5c5abe58.js",
+    "main.css": "/canva-leads/static/css/main.ab7514d4.css",
+    "main.js": "/canva-leads/static/js/main.71fd94d8.js",
     "index.html": "/canva-leads/index.html",
-    "main.b33d2a46.css.map": "/canva-leads/static/css/main.b33d2a46.css.map",
-    "main.5c5abe58.js.map": "/canva-leads/static/js/main.5c5abe58.js.map"
+    "main.ab7514d4.css.map": "/canva-leads/static/css/main.ab7514d4.css.map",
+    "main.71fd94d8.js.map": "/canva-leads/static/js/main.71fd94d8.js.map"
   },
   "entrypoints": [
-    "static/css/main.b33d2a46.css",
-    "static/js/main.5c5abe58.js"
+    "static/css/main.ab7514d4.css",
+    "static/js/main.71fd94d8.js"
   ]
 }
