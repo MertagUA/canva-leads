@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import {
   formatDate,
   formatMoney,
@@ -10,10 +11,10 @@ import {
 
 const COLUMNS = [
   { key: "number", label: "№" },
-  { key: "tgName", label: "Клієнт" },
-  { key: "email", label: "Email" },
   { key: "startDate", label: "Початок" },
   { key: "endDate", label: "Закінчення" },
+  { key: "tgName", label: "Клієнт" },
+  { key: "email", label: "Email" },
   { key: "bank", label: "Банк" },
   { key: "price", label: "Сплачено", numeric: true },
   { key: "state", label: "Статус" },
@@ -80,6 +81,22 @@ const LeadTable = ({
               }}
             >
               <td className="cell-number">{lead.number}</td>
+              <td data-label="Початок">
+                <span>
+                  {formatDate(lead.startDate)}
+                  <small>{lead.duration} міс</small>
+                </span>
+              </td>
+              <td data-label="Закінчення">
+                <span>
+                  {formatDate(lead.endDate)}
+                  {lead.state && !deleted && (
+                    <span className={`period period--${status.tone}`}>
+                      <span style={{ width: `${progress(lead)}%` }} />
+                    </span>
+                  )}
+                </span>
+              </td>
               <td className="cell-client">
                 {deleted ? (
                   <span className="client-name">{lead.tgName}</span>
@@ -107,24 +124,14 @@ const LeadTable = ({
                   title="Скопіювати email"
                   onClick={() => onCopy(lead.email)}
                 >
-                  {lead.email}
+                  {/* A long email may wrap, but only before the "@" */}
+                  {lead.email.split(/(?=@)/).map((part, i) => (
+                    <Fragment key={i}>
+                      {i > 0 && <wbr />}
+                      {part}
+                    </Fragment>
+                  ))}
                 </button>
-              </td>
-              <td data-label="Початок">
-                <span>
-                  {formatDate(lead.startDate)}
-                  <small>{lead.duration} міс</small>
-                </span>
-              </td>
-              <td data-label="Закінчення">
-                <span>
-                  {formatDate(lead.endDate)}
-                  {lead.state && !deleted && (
-                    <span className={`period period--${status.tone}`}>
-                      <span style={{ width: `${progress(lead)}%` }} />
-                    </span>
-                  )}
-                </span>
               </td>
               <td data-label="Банк">{lead.bank}</td>
               <td className="num" data-label="Сплачено">

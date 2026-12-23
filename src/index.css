@@ -436,6 +436,17 @@ a:hover {
   white-space: nowrap;
 }
 
+.leads .cell-client {
+  min-width: 165px;
+}
+
+/* Below this width the longest emails need to wrap to fit */
+@media (min-width: 1440px) {
+  .leads .cell-email {
+    white-space: nowrap;
+  }
+}
+
 .leads small {
   display: block;
   color: var(--muted);
@@ -458,6 +469,10 @@ a:hover {
 .client-name {
   display: block;
   font-weight: 500;
+}
+
+.leads .copy {
+  overflow-wrap: break-word;
 }
 
 .copy:hover {
@@ -790,7 +805,7 @@ a:hover {
 }
 
 /* Narrow screens: every lead becomes a card */
-@media (max-width: 1080px) {
+@media (max-width: 1279px) {
   .table-wrap {
     border: 0;
     background: transparent;
@@ -855,6 +870,7 @@ a:hover {
   }
 
   .leads tbody tr .cell-client {
+    order: -1;
     flex-direction: column;
     align-items: flex-start;
     gap: 2px;
@@ -863,7 +879,7 @@ a:hover {
   }
 
   .leads tbody tr .cell-status {
-    order: -1;
+    order: -2;
     justify-content: flex-start;
     padding-bottom: 8px;
   }
