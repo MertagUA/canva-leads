@@ -1,35 +1,30 @@
-import React from "react";
+import { useState } from "react";
+import { downloadExcel } from "../services/axios";
 
-const DownloadButton = ({ state }) => {
-  const downloadExcel = () => {
-    fetch(`https://princesss.store/api/canva/download-excel?state=${state}`)
-      .then((response) => {
-        if (response.ok) {
-          return response.blob();
-        }
-        throw new Error("Network response was not ok.");
-      })
-      .then((blob) => {
-        // Create a link element
-        const url = window.URL.createObjectURL(new Blob([blob]));
-        const link = document.createElement("a");
-        link.href = url;
-        link.setAttribute("download", "canva_data.xlsx");
+const DownloadButton = ({ onlyActive, onError }) => {
+  const [busy, setBusy] = useState(false);
 
-        // Append to the document and trigger the download
-        document.body.appendChild(link);
-        link.click();
-
-        // Clean up
-        link.parentNode.removeChild(link);
-        window.URL.revokeObjectURL(url);
-      })
-      .catch((error) => console.error("Error downloading the file:", error));
+  const download = async () => {
+    setBusy(true);
+    try {
+      const url = window.URL.createObjectURL(await downloadExcel(onlyActive));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "canva_data.xlsx";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error("Error downloading the file:", error);
+      onError();
+    }
+    setBusy(false);
   };
 
   return (
-    <button onClick={downloadExcel} className="table-cell">
-      Download Excel
+    <button type="button" className="btn" onClick={download} disabled={busy}>
+      {busy ? "Завантажую…" : `Excel: ${onlyActive ? "активні" : "усі"}`}
     </button>
   );
 };
